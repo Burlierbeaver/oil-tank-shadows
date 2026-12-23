@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "oil-tank-shadows"
+version = "0.1.0"
+description = "Estimate how full oil tanks are from the shadows in overhead images"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Jack LaClair" }]
+dependencies = ["numpy", "opencv-python-headless", "matplotlib"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+live = ["requests", "rasterio"]
+[project.scripts]
+oil-tank-shadows = "tankshadows.cli:main"
+
+[tool.setuptools]
+packages = ["tankshadows"]
